@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>С Новым 2027 годом! · Максим, Оля и Ростик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #050d1d;
+      --sky-mid: #0b1c36;
+      --sky-low: #132c4c;
+      --aurora-mint: #5ce6c8;
+      --aurora-blue: #7cd4ff;
+      --gold: #f4cf7a;
+      --gold-pale: #fff6dc;
+      --ivory: #f8fbff;
+      --muted: #bdd0e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 16%, #132c4c 0%, #071226 58%, #030814 100%);
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Full-viewport container */
+    .viewport-shell {
+      width: 100%;
+      height: 100dvh;
+      padding: clamp(6px, 1.5vmin, 16px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Main Winter Aurora Card Frame */
+    .card-frame {
+      position: relative;
+      width: 100%;
+      max-width: 940px;
+      height: 100%;
+      border-radius: clamp(18px, 2.4vmin, 26px);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 100%);
+      border: 1.5px solid rgba(244, 207, 122, 0.42);
+      box-shadow:
+        0 26px 76px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(92, 230, 200, 0.14),
+        inset 0 0 0 6px rgba(6, 15, 32, 0.6),
+        inset 0 0 0 7px rgba(186, 224, 255, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    /* Full-card Canvas: Northern Lights, Crystal Snow, Shooting Stars, Magic Bubbles */
+    #winterCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Content Stack — fits 100% height without scrolling */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(8px, 1.6vmin, 16px) clamp(12px, 2.6vw, 28px) clamp(8px, 1.4vmin, 14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(4px, 0.8vh, 10px);
+    }
+
+    /* 1. Top Control Bar */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .year-pill {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.78rem, 1.35vw, 0.96rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold-pale);
+      background: rgba(8, 20, 42, 0.62);
+      border: 1px solid rgba(244, 207, 122, 0.42);
+      padding: 3px 13px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(244, 207, 122, 0.22);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(186, 224, 255, 0.36);
+      background: rgba(8, 20, 42, 0.68);
+      color: var(--ivory);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.festive-btn {
+      background: linear-gradient(135deg, rgba(244, 207, 122, 0.28), rgba(92, 230, 200, 0.22));
+      border-color: rgba(244, 207, 122, 0.68);
+      color: var(--gold-pale);
+      box-shadow: 0 0 16px rgba(244, 207, 122, 0.3);
+      animation: festiveGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes festiveGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(244, 207, 122, 0.26); }
+      50% { box-shadow: 0 0 24px rgba(92, 230, 200, 0.56); }
+    }
+
+    .ctrl-btn.festive-btn:hover {
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold));
+      color: #081529;
+      font-weight: 600;
+    }
+
+    /* 2. Header */
+    .hero-header {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #fff6dc 48%, #f4cf7a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(244, 207, 122, 0.35));
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.88rem, 1.75vw, 1.15rem);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 3. Interactive Spruce Branch & 3 Glass Baubles Stage */
+    .baubles-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 150px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    /* Snowy Spruce Branch SVG at Top */
+    .branch-wrap {
+      width: 100%;
+      max-width: 780px;
+      height: clamp(28px, 5vh, 44px);
+      flex-shrink: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .branch-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .fairy-bulb {
+      animation: fairyBlink 2.2s ease-in-out infinite alternate;
+    }
+    .fairy-bulb:nth-child(2n) { animation-delay: 0.7s; }
+    .fairy-bulb:nth-child(3n) { animation-delay: 1.3s; }
+
+    @keyframes fairyBlink {
+      0% { opacity: 0.42; }
+      100% { opacity: 1; }
+    }
+
+    /* Inviting Prompt Pill */
+    .prompt-pill {
+      margin-top: 2px;
+      z-index: 5;
+      font-size: clamp(0.6rem, 1.05vw, 0.72rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--gold-pale);
+      background: rgba(8, 20, 42, 0.8);
+      border: 1px solid rgba(244, 207, 122, 0.56);
+      padding: 4px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 0 16px rgba(244, 207, 122, 0.25);
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+    }
+
+    .prompt-pill.all-lit {
+      background: linear-gradient(135deg, rgba(92, 230, 200, 0.25), rgba(244, 207, 122, 0.28));
+      border-color: var(--gold-pale);
+    }
+
+    /* Row of 3 Hanging Glass Baubles */
+    .baubles-row {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 720px;
+      flex: 1 1 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 clamp(6px, 2vw, 24px);
+    }
+
+    .bauble-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      outline: none;
+      padding: 0 6px 6px;
+      transition: filter 0.3s ease;
+    }
+
+    .bauble-btn:hover {
+      filter: brightness(1.14);
+    }
+
+    .bauble-btn.swinging {
+      animation: baubleSwing 1.8s ease-in-out;
+    }
+
+    @keyframes baubleSwing {
+      0% { transform: rotate(0deg); }
+      18% { transform: rotate(8deg); }
+      38% { transform: rotate(-6.5deg); }
+      58% { transform: rotate(4deg); }
+      78% { transform: rotate(-2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .bauble-string {
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(244, 207, 122, 0.85), rgba(244, 207, 122, 0.35));
+    }
+
+    .bauble-0 .bauble-string { height: clamp(14px, 3vh, 30px); }
+    .bauble-1 .bauble-string { height: clamp(24px, 4.8vh, 46px); }
+    .bauble-2 .bauble-string { height: clamp(12px, 2.5vh, 26px); }
+
+    .bauble-cap {
+      width: 16px;
+      height: 8px;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(90deg, #a67c2e, #fff2c6, #b88b35);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      margin-bottom: -2px;
+      z-index: 2;
+    }
+
+    .bauble-orb {
+      position: relative;
+      width: clamp(64px, 11.5vmin, 96px);
+      height: clamp(64px, 11.5vmin, 96px);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset -10px -14px 24px rgba(0, 0, 0, 0.42),
+        inset 8px 8px 18px rgba(255, 255, 255, 0.32),
+        0 10px 26px rgba(0, 0, 0, 0.48);
+      transition: transform 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .bauble-btn:hover .bauble-orb {
+      transform: scale(1.06);
+    }
+
+    /* Unique jewel-glass colors for Maksim, Olya & Rostik */
+    .bauble-0 .bauble-orb {
+      background: radial-gradient(circle at 32% 28%, #8be8ff 0%, #2478b5 46%, #0d325e 100%);
+    }
+    .bauble-1 .bauble-orb {
+      background: radial-gradient(circle at 32% 28%, #ffe1a8 0%, #c84b68 48%, #5e1730 100%);
+    }
+    .bauble-2 .bauble-orb {
+      background: radial-gradient(circle at 32% 28%, #c7fff0 0%, #25a88d 48%, #0e4a44 100%);
+    }
+
+    /* Specular glass shine & filigree ring inside each bauble */
+    .bauble-orb::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 16%;
+      width: 30%;
+      height: 18%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .bauble-orb::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 246, 220, 0.32);
+      pointer-events: none;
+    }
+
+    /* Beckoning pulse ring on unclicked baubles */
+    .bauble-ripple {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 207, 122, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      animation: baubleRipple 2.4s ease-out infinite;
+    }
+    .bauble-1 .bauble-ripple { animation-delay: 0.7s; }
+    .bauble-2 .bauble-ripple { animation-delay: 1.4s; }
+
+    .bauble-btn.lit .bauble-ripple {
+      display: none;
+    }
+
+    @keyframes baubleRipple {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      80% { transform: scale(1.36); opacity: 0; }
+      100% { transform: scale(1.36); opacity: 0; }
+    }
+
+    .bauble-btn.lit .bauble-orb,
+    .bauble-btn.active .bauble-orb {
+      border-color: var(--gold-pale);
+      box-shadow:
+        inset -8px -12px 20px rgba(0, 0, 0, 0.34),
+        inset 8px 8px 20px rgba(255, 255, 255, 0.48),
+        0 0 26px rgba(244, 207, 122, 0.72),
+        0 0 46px rgba(92, 230, 200, 0.35);
+    }
+
+    .bauble-icon {
+      font-size: clamp(1.05rem, 2.2vmin, 1.45rem);
+      line-height: 1;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    .bauble-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.88rem, 1.75vw, 1.12rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+      letter-spacing: 0.03em;
+    }
+
+    /* Snowy Forest Silhouette at Bottom of Stage */
+    .forest-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(32px, 6.5vh, 56px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.88;
+    }
+
+    .forest-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 4. Warm Frosted Glass Wish Panel */
+    .wish-panel {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(10, 25, 50, 0.78) 0%, rgba(6, 15, 34, 0.9) 100%);
+      border: 1px solid rgba(244, 207, 122, 0.38);
+      border-radius: 16px;
+      padding: clamp(9px, 1.4vh, 14px) clamp(14px, 2.4vw, 26px);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      transition: opacity 0.2s ease, border-color 0.35s ease;
+    }
+
+    .wish-panel.fading {
+      opacity: 0.32;
+    }
+
+    .wish-panel.finale {
+      border-color: rgba(92, 230, 200, 0.75);
+      background: linear-gradient(180deg, rgba(14, 42, 64, 0.84) 0%, rgba(7, 18, 38, 0.92) 100%);
+    }
+
+    .wish-kicker {
+      font-size: clamp(0.6rem, 1.05vw, 0.7rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .wish-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.96rem, 1.8vw, 1.24rem);
+      line-height: 1.38;
+      color: var(--ivory);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .wish-actions {
+      margin-top: 5px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: none;
+    }
+
+    .reset-link.visible {
+      display: inline-block;
+    }
+
+    /* 5. Footer */
+    .card-footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+      border-top: 1px solid rgba(186, 224, 255, 0.16);
+    }
+
+    .hint-text {
+      font-size: clamp(0.58rem, 1vw, 0.68rem);
+      color: var(--muted);
+      opacity: 0.82;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 1.55vw, 1.08rem);
+      color: var(--gold-pale);
+    }
+
+    @media (max-width: 600px) {
+      .card-footer {
+        justify-content: center;
+      }
+      .hint-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main id="cardFrame" class="card-frame">
+      <!-- Animated Northern Lights, Crystal Snow, Fireworks & Rostik's Magic Bubbles -->
+      <canvas id="winterCanvas" aria-hidden="true"></canvas>
+
+      <div class="card-content">
+        <!-- 1. Top Controls -->
+        <header class="top-bar">
+          <div class="year-pill">❄ 2027 ❄</div>
+          <div class="controls-group">
+            <button type="button" id="celebrateBtn" class="ctrl-btn festive-btn">✨ Зажечь 2027</button>
+            <button type="button" id="soundBtn" class="ctrl-btn" aria-label="Звук">♪ <span id="soundLabel">ВКЛ</span></button>
+          </div>
+        </header>
+
+        <!-- 2. Header -->
+        <section class="hero-header">
+          <h1 class="hero-title">С Новым 2027 годом!</h1>
+          <p class="hero-subtitle">Максим, Оля и маленький Ростик — пусть этот год будет вашим</p>
+        </section>
+
+        <!-- 3. Spruce Branch & 3 Interactive Glass Baubles -->
+        <section class="baubles-stage">
+          <!-- Snowy Spruce Branch with Twinkling Fairy Lights -->
+          <div class="branch-wrap" aria-hidden="true">
+            <svg class="branch-svg" viewBox="0 0 800 50" preserveAspectRatio="none">
+              <path d="M10 12 Q200 32 400 18 T790 14" stroke="#1b4d3e" stroke-width="6" fill="none" stroke-linecap="round" />
+              <path d="M16 10 Q200 28 400 15 T784 12" stroke="#dceeff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.72" />
+              <g stroke="#296e57" stroke-width="2.2" stroke-linecap="round">
+                <line x1="90" y1="20" x2="72" y2="34" /><line x1="130" y1="22" x2="148" y2="38" />
+                <line x1="250" y1="24" x2="232" y2="40" /><line x1="330" y1="21" x2="346" y2="36" />
+                <line x1="460" y1="18" x2="444" y2="34" /><line x1="550" y1="16" x2="568" y2="32" />
+                <line x1="670" y1="18" x2="652" y2="34" /><line x1="720" y1="16" x2="736" y2="30" />
+              </g>
+              <g>
+                <circle class="fairy-bulb" cx="110" cy="24" r="3.4" fill="#fff6dc" />
+                <circle class="fairy-bulb" cx="215" cy="26" r="3.2" fill="#5ce6c8" />
+                <circle class="fairy-bulb" cx="325" cy="22" r="3.5" fill="#f4cf7a" />
+                <circle class="fairy-bulb" cx="445" cy="19" r="3.2" fill="#7cd4ff" />
+                <circle class="fairy-bulb" cx="565" cy="18" r="3.5" fill="#fff6dc" />
+                <circle class="fairy-bulb" cx="685" cy="19" r="3.2" fill="#f4cf7a" />
+              </g>
+            </svg>
+          </div>
+
+          <div id="promptPill" class="prompt-pill">👆 Нажми на каждый шарик (0/3)</div>
+
+          <!-- 3 Hanging Family Baubles -->
+          <div class="baubles-row">
+            <button type="button" class="bauble-btn bauble-0" data-idx="0" aria-label="Пожелание для Максима">
+              <span class="bauble-string"></span>
+              <span class="bauble-cap"></span>
+              <span class="bauble-orb">
+                <span class="bauble-ripple"></span>
+                <span class="bauble-icon">🚀</span>
+                <span class="bauble-name">Максим</span>
+              </span>
+            </button>
+
+            <button type="button" class="bauble-btn bauble-1" data-idx="1" aria-label="Пожелание для Оли">
+              <span class="bauble-string"></span>
+              <span class="bauble-cap"></span>
+              <span class="bauble-orb">
+                <span class="bauble-ripple"></span>
+                <span class="bauble-icon">✨</span>
+                <span class="bauble-name">Оля</span>
+              </span>
+            </button>
+
+            <button type="button" class="bauble-btn bauble-2" data-idx="2" aria-label="Волшебство для Ростика">
+              <span class="bauble-string"></span>
+              <span class="bauble-cap"></span>
+              <span class="bauble-orb">
+                <span class="bauble-ripple"></span>
+                <span class="bauble-icon">🫧</span>
+                <span class="bauble-name">Ростик</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Subtle Winter Forest Silhouette with Warm Glowing Lights -->
+          <div class="forest-wrap" aria-hidden="true">
+            <svg class="forest-svg" viewBox="0 0 1000 70" preserveAspectRatio="none">
+              <path fill="#071327" d="M0 70 L0 52 L28 24 L56 52 L82 18 L112 52 L145 34 L175 56 L220 26 L260 58 L315 36 L355 58 L415 28 L455 56 L510 32 L555 58 L610 24 L652 56 L708 32 L750 56 L810 20 L852 54 L905 30 L945 52 L978 24 L1000 50 L1000 70 Z" />
+              <g fill="#f4cf7a" opacity="0.82">
+                <circle class="fairy-bulb" cx="82" cy="40" r="2" />
+                <circle class="fairy-bulb" cx="220" cy="45" r="2.2" />
+                <circle class="fairy-bulb" cx="415" cy="46" r="2" />
+                <circle class="fairy-bulb" cx="610" cy="42" r="2.2" />
+                <circle class="fairy-bulb" cx="810" cy="38" r="2.2" />
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 4. Wish Panel -->
+        <section id="wishPanel" class="wish-panel">
+          <div id="wishKicker" class="wish-kicker">✦ Для вашей классной семьи ✦</div>
+          <p id="wishText" class="wish-text">
+            Ребята, с наступающим 2027-м! Пусть он будет драйвовым, щедрым на крутые события и очень тёплым дома. Нажимайте на каждый шарик — там пожелания для каждого из вас!
+          </p>
+          <div class="wish-actions">
+            <button type="button" id="resetBtn" class="reset-link">Вернуться к общему пожеланию</button>
+          </div>
+        </section>
+
+        <!-- 5. Footer -->
+        <footer class="card-footer">
+          <span class="hint-text">Нажимайте на шарики, небо или лопайте звёздные пузыри</span>
+          <span class="signature">С теплом, Тамара</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. LIVELY, NATURAL RUSSIAN WISHES (MAKSIM, OLYA & 2 Y.O. ROSTIK)
+    ========================================================================= */
+    const FAMILY_DEFAULT = {
+      kicker: '✦ Для вашей классной семьи ✦',
+      text: 'Ребята, с наступающим 2027-м! Пусть он будет драйвовым, щедрым на крутые события и очень тёплым дома. Нажимайте на каждый шарик — там пожелания для каждого из вас!'
+    };
+
+    const BAUBLES_DATA = [
+      {
+        kicker: '✦ Для Максима ✦',
+        text: 'Максим, пусть в 2027-м всё, что ты задумал, складывается смело и по-крупному! Желаю проектов, от которых горят глаза, классного драйва, ярких побед — и чтобы всегда оставалось время просто выдохнуть и кайфануть от жизни рядом со своими.',
+        isToddler: false
+      },
+      {
+        kicker: '✦ Для Оли ✦',
+        text: 'Оля, пусть 2027-й будет годом твоих смелых идей и красивых побед! Чтобы всё задуманное давалось легко и в удовольствие, энергии хватало и на большие цели, и на себя любимую, а глаза всегда светились от счастья.',
+        isToddler: false
+      },
+      {
+        kicker: '✦ Для маленького Ростика · Ловите пузыри! 🫧 ✦',
+        text: 'А для Ростика — целый мир чудес, звонкого смеха, самых вкусных мандаринок и новых открытий каждый день! Дайте ему самому потыкать в экран — пусть лопает волшебные звёздные пузыри!',
+        isToddler: true
+      }
+    ];
+
+    const CELEBRATION_WISH = {
+      kicker: '✨ Ура! С Новым 2027 годом! ✨',
+      text: 'Максим, Оля и Ростик — пусть этот год подарит вам крутые взлёты, море поводов для улыбок, тёплые вечера вместе и настоящее ощущение, что всё получается. Обнимаю!'
+    };
+
+    /* =========================================================================
+       2. DOM REFERENCES & STATE
+    ========================================================================= */
+    const cardFrame = document.getElementById('cardFrame');
+    const canvas = document.getElementById('winterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const promptPill = document.getElementById('promptPill');
+    const wishPanel = document.getElementById('wishPanel');
+    const wishKicker = document.getElementById('wishKicker');
+    const wishText = document.getElementById('wishText');
+    const resetBtn = document.getElementById('resetBtn');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundLabel = document.getElementById('soundLabel');
+    const baubleBtns = Array.from(document.querySelectorAll('.bauble-btn'));
+
+    const litBaubles = new Set();
+    let soundOn = true;
+    let audioCtx = null;
+    let auroraBoost = 0;
+    let melodyTimers = [];
+
+    /* =========================================================================
+       3. WEB AUDIO API — LUSH CELESTA / MUSIC-BOX & GLOCKENSPIEL MELODIES
+    ========================================================================= */
+    function clearMelodyTimers() {
+      melodyTimers.forEach((id) => clearTimeout(id));
+      melodyTimers = [];
+    }
+
+    function playBell(freq, volume = 0.08, duration = 2.0, style = 'celesta') {
+      if (!soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const osc3 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
+        const shimmerGain = audioCtx.createGain();
+
+        if (style === 'pop') {
+          // Cute bubbly musical pop for Rostik's floating magic bubbles
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq * 0.72, now);
+          osc1.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.09);
+
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2.0, now);
+          overtoneGain.gain.setValueAtTime(0.18, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+          osc1.connect(gain);
+          osc2.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.36);
+          osc2.stop(now + 0.36);
+          return;
+        }
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = style === 'glockenspiel' ? 'sine' : 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2.0, now);
+        overtoneGain.gain.setValueAtTime(style === 'glockenspiel' ? 0.32 : 0.2, now);
+
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(style === 'glockenspiel' ? freq * 3.0 : freq * 2.004, now);
+        shimmerGain.gain.setValueAtTime(style === 'glockenspiel' ? 0.14 : 0.1, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.014);
+        gain.gain.exponentialRampToValueAtTime(volume * 0.38, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(gain);
+        osc2.connect(overtoneGain);
+        osc3.connect(shimmerGain);
+        overtoneGain.connect(gain);
+        shimmerGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc3.start(now);
+        osc1.stop(now + duration);
+        osc2.stop(now + duration);
+        osc3.stop(now + duration);
+      } catch (err) {
+        // Ignore browser audio autoplay restrictions
+      }
+    }
+
+    function playMelody(sequence, style = 'celesta', stopPrevious = true) {
+      if (stopPrevious) clearMelodyTimers();
+      sequence.forEach(([freq, delayMs, dur = 1.6, vol = 0.075]) => {
+        const id = setTimeout(() => {
+          playBell(freq, vol, dur, style);
+        }, delayMs);
+        melodyTimers.push(id);
+      });
+    }
+
+    const MELODIES = {
+      // Maksim: warm, uplifting winter harp arpeggio
+      maksim: [
+        [261.63, 0, 2.2, 0.06],
+        [523.25, 0, 1.8, 0.075],
+        [659.25, 160, 1.8, 0.075],
+        [783.99, 320, 1.8, 0.075],
+        [987.77, 480, 1.9, 0.075],
+        [1174.66, 650, 2.0, 0.07],
+        [1046.50, 860, 2.5, 0.08]
+      ],
+      // Olya: graceful fairytale music-box waltz
+      olia: [
+        [329.63, 0, 2.2, 0.055],
+        [783.99, 0, 1.6, 0.075],
+        [659.25, 200, 1.6, 0.07],
+        [1046.50, 400, 1.8, 0.08],
+        [987.77, 620, 1.7, 0.075],
+        [880.00, 820, 1.7, 0.075],
+        [783.99, 1020, 1.9, 0.075],
+        [1318.51, 1260, 2.5, 0.07]
+      ],
+      // Rostik (2 y.o.): cheerful sparkling "Jingle Bells" on crystal glockenspiel!
+      rostik: [
+        [659.25, 0, 1.0, 0.085],
+        [659.25, 210, 1.0, 0.085],
+        [659.25, 420, 1.4, 0.09],
+        [659.25, 820, 1.0, 0.085],
+        [659.25, 1030, 1.0, 0.085],
+        [659.25, 1240, 1.4, 0.09],
+        [659.25, 1640, 1.0, 0.085],
+        [783.99, 1850, 1.0, 0.085],
+        [523.25, 2060, 1.2, 0.085],
+        [587.33, 2320, 1.0, 0.085],
+        [659.25, 2500, 2.2, 0.095],
+        [1046.50, 2500, 2.2, 0.05]
+      ],
+      // Grand Celebration Finale Fanfare
+      finale: [
+        [523.25, 0, 1.6, 0.075],
+        [659.25, 150, 1.6, 0.075],
+        [783.99, 300, 1.6, 0.075],
+        [1046.50, 460, 2.0, 0.085],
+        [987.77, 720, 1.6, 0.075],
+        [1046.50, 900, 2.2, 0.085],
+        [1318.51, 1140, 2.4, 0.08],
+        [1567.98, 1380, 2.8, 0.085],
+        [523.25, 1380, 2.8, 0.06]
+      ]
+    };
+
+    /* =========================================================================
+       4. CANVAS ANIMATION: NORTHERN LIGHTS + CRYSTAL SNOW + MAGIC BUBBLES
+    ========================================================================= */
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    const snowflakes = [];
+    const sparks = [];
+    const bgStars = [];
+    const fireflies = [];
+    const shootingStars = [];
+    const magicBubbles = [];
+
+    function resizeCanvas() {
+      const rect = cardFrame.getBoundingClientRect();
+      cw = Math.max(1, rect.width);
+      ch = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedWinterSky();
+    }
+
+    function seedWinterSky() {
+      bgStars.length = 0;
+      snowflakes.length = 0;
+      fireflies.length = 0;
+
+      const starCount = Math.min(160, Math.max(80, Math.floor((cw * ch) / 4500)));
+      for (let i = 0; i < starCount; i++) {
+        bgStars.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch * 0.78,
+          r: Math.random() * 1.45 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.03 + 0.01
+        });
+      }
+
+      const snowCount = Math.min(90, Math.max(45, Math.floor((cw * ch) / 8500)));
+      for (let i = 0; i < snowCount; i++) {
+        snowflakes.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 2.5 + 0.9,
+          vy: Math.random() * 0.65 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          wobble: Math.random() * Math.PI * 2,
+          crystal: Math.random() > 0.74,
+          rot: Math.random() * Math.PI
+        });
+      }
+
+      for (let i = 0; i < 16; i++) {
+        fireflies.push({
+          x: Math.random() * cw,
+          y: ch * (0.25 + Math.random() * 0.7),
+          r: Math.random() * 2.1 + 1.1,
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: -(Math.random() * 0.35 + 0.12),
+          phase: Math.random() * Math.PI * 2,
+          mint: Math.random() > 0.5
+        });
+      }
+    }
+
+    function spawnSparks(x, y, count = 30, palette = ['#fff6dc', '#f4cf7a', '#5ce6c8', '#7cd4ff', '#ffffff']) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = Math.random() * 3.6 + 0.9;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          r: Math.random() * 2.4 + 0.9,
+          life: 1,
+          decay: Math.random() * 0.02 + 0.014,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function spawnTrailDust(x, y) {
+      const colors = ['#fff6dc', '#f4cf7a', '#5ce6c8', '#9be2ff'];
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: Math.random() * 0.45 + 0.12,
+        r: Math.random() * 1.8 + 0.6,
+        life: 0.9,
+        decay: 0.032 + Math.random() * 0.02,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    // Playful, poppable rainbow magic bubbles with glowing stars inside (for 2 y.o. Rostik!)
+    function spawnMagicBubbles(originX, originY, count = 13) {
+      const hues = [
+        { rim: '#7cd4ff', glow: 'rgba(124, 212, 255, 0.34)', star: '#fff6dc' },
+        { rim: '#ff9ecd', glow: 'rgba(255, 158, 205, 0.34)', star: '#fff4c4' },
+        { rim: '#5ce6c8', glow: 'rgba(92, 230, 200, 0.34)', star: '#ffffff' },
+        { rim: '#ffe066', glow: 'rgba(255, 224, 102, 0.36)', star: '#ffffff' },
+        { rim: '#c4a6ff', glow: 'rgba(196, 166, 255, 0.34)', star: '#fff6dc' }
+      ];
+      for (let i = 0; i < count; i++) {
+        const theme = hues[i % hues.length];
+        magicBubbles.push({
+          x: originX + (Math.random() - 0.5) * Math.min(280, cw * 0.6),
+          y: originY + (Math.random() - 0.5) * 60,
+          r: Math.random() * 14 + 18,
+          vy: -(Math.random() * 0.9 + 0.52),
+          vx: (Math.random() - 0.5) * 0.65,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: Math.random() * 0.04 + 0.025,
+          rot: Math.random() * Math.PI * 2,
+          theme
+        });
+      }
+    }
+
+    function launchShootingStar() {
+      if (cw <= 0 || ch <= 0) return;
+      const fromLeft = Math.random() > 0.45;
+      shootingStars.push({
+        x: fromLeft ? Math.random() * cw * 0.45 : cw * (0.55 + Math.random() * 0.4),
+        y: Math.random() * ch * 0.3 + 12,
+        vx: (fromLeft ? 1 : -1) * (Math.random() * 4.5 + 6.5),
+        vy: Math.random() * 2.2 + 1.5,
+        len: Math.random() * 75 + 65,
+        life: 1
+      });
+    }
+
+    function scheduleShootingStars() {
+      setTimeout(() => {
+        if (!document.hidden && cw > 0) {
+          launchShootingStar();
+        }
+        scheduleShootingStars();
+      }, 2600 + Math.random() * 2600);
+    }
+
+    let t = 0;
+    function animate() {
+      t += 0.012;
+      auroraBoost = Math.max(0, auroraBoost - 0.012);
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 1. Multi-layered Flowing Northern Lights (Aurora Borealis)
+      const auroraIntensity = 0.16 + auroraBoost * 0.22;
+      const layers = [
+        { yBase: ch * 0.24, amp: 24, speed: 1.0, c1: `rgba(92, 230, 200, ${auroraIntensity})`, c2: 'rgba(92, 230, 200, 0)' },
+        { yBase: ch * 0.34, amp: 30, speed: 0.72, c1: `rgba(124, 212, 255, ${auroraIntensity * 0.88})`, c2: 'rgba(124, 212, 255, 0)' },
+        { yBase: ch * 0.2, amp: 18, speed: 1.35, c1: `rgba(182, 134, 255, ${auroraIntensity * 0.65})`, c2: 'rgba(182, 134, 255, 0)' }
+      ];
+
+      layers.forEach((layer, idx) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, layer.yBase);
+        for (let x = 0; x <= cw; x += 28) {
+          const y = layer.yBase +
+            Math.sin(x * 0.006 + t * layer.speed + idx * 1.4) * layer.amp +
+            Math.cos(x * 0.012 - t * 0.6) * (layer.amp * 0.45);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(cw, layer.yBase - 110);
+        ctx.lineTo(0, layer.yBase - 110);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, layer.yBase - 105, 0, layer.yBase + 45);
+        grad.addColorStop(0, layer.c2);
+        grad.addColorStop(0.58, layer.c1);
+        grad.addColorStop(1, layer.c2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 2. Twinkling Winter Stars
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const a = 0.25 + 0.72 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 251, 255, ${a})`;
+        ctx.fill();
+      }
+
+      // 3. Drifting Magic Fireflies
+      for (const f of fireflies) {
+        f.phase += 0.036;
+        f.x += f.vx + Math.sin(f.phase) * 0.3;
+        f.y += f.vy;
+        if (f.y < -10) {
+          f.y = ch + 10;
+          f.x = Math.random() * cw;
+        }
+        const a = 0.22 + 0.5 * (0.5 + 0.5 * Math.sin(f.phase * 1.2));
+        const fg = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 3.8);
+        fg.addColorStop(0, f.mint ? `rgba(175, 255, 238, ${a})` : `rgba(255, 246, 220, ${a})`);
+        fg.addColorStop(1, 'rgba(92, 230, 200, 0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 3.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Shooting Stars
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.018;
+        if (st.life <= 0 || st.x < -100 || st.x > cw + 100 || st.y > ch + 60) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const tx = st.x - st.vx * (st.len / 11);
+        const ty = st.y - st.vy * (st.len / 11);
+        const sGrad = ctx.createLinearGradient(st.x, st.y, tx, ty);
+        sGrad.addColorStop(0, `rgba(255, 252, 238, ${st.life})`);
+        sGrad.addColorStop(0.4, `rgba(124, 212, 255, ${st.life * 0.72})`);
+        sGrad.addColorStop(1, 'rgba(92, 230, 200, 0)');
+        ctx.strokeStyle = sGrad;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+      }
+
+      // 5. Soft & Crystalline Falling Snowflakes
+      for (const f of snowflakes) {
+        f.wobble += 0.022;
+        f.rot += 0.01;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.wobble) * 0.28;
+        if (f.y > ch + 8) {
+          f.y = -8;
+          f.x = Math.random() * cw;
+        }
+        if (f.x > cw + 8) f.x = -8;
+        if (f.x < -8) f.x = cw + 8;
+
+        if (f.crystal) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.strokeStyle = 'rgba(232, 245, 255, 0.72)';
+          ctx.lineWidth = 1;
+          const arm = f.r * 1.8;
+          for (let k = 0; k < 3; k++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(-arm, 0);
+            ctx.lineTo(arm, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(244, 250, 255, 0.78)';
+          ctx.fill();
+        }
+      }
+
+      // 6. Festive Sparkle Bursts & Fireworks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.965;
+        sp.vy = sp.vy * 0.965 + 0.032;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = sp.life;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+        ctx.fillStyle = sp.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 7. Playful Poppable Magic Bubbles (for little Rostik!)
+      for (let i = magicBubbles.length - 1; i >= 0; i--) {
+        const b = magicBubbles[i];
+        b.wobble += b.wobbleSpeed;
+        b.rot += 0.02;
+        b.x += b.vx + Math.sin(b.wobble) * 0.65;
+        b.y += b.vy;
+        if (b.y < -b.r * 2) {
+          magicBubbles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        const bGrad = ctx.createRadialGradient(
+          b.x - b.r * 0.3,
+          b.y - b.r * 0.3,
+          b.r * 0.1,
+          b.x,
+          b.y,
+          b.r
+        );
+        bGrad.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
+        bGrad.addColorStop(0.55, b.theme.glow);
+        bGrad.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
+        ctx.fillStyle = bGrad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = b.theme.rim;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(b.x - b.r * 0.32, b.y - b.r * 0.34, b.r * 0.28, b.r * 0.14, -0.6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fill();
+
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = b.theme.star;
+        ctx.font = `${Math.round(b.r * 0.72)}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('★', 0, 1);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================================
+       5. INTERACTIONS: BAUBLES, WISHES & GRAND CELEBRATION
+    ========================================================================= */
+    function updatePrompt() {
+      const count = litBaubles.size;
+      if (count >= 3) {
+        promptPill.textContent = '✨ Все шарики зажглись! Ловите пузыри и жмите «Зажечь 2027»';
+        promptPill.classList.add('all-lit');
+      } else {
+        promptPill.textContent = `👆 Нажми на каждый шарик (${count}/3)`;
+        promptPill.classList.remove('all-lit');
+      }
+    }
+
+    function showWish(kicker, text, showReset = false, isFinale = false) {
+      wishPanel.classList.add('fading');
+      setTimeout(() => {
+        wishKicker.textContent = kicker;
+        wishText.textContent = text;
+        resetBtn.classList.toggle('visible', showReset);
+        wishPanel.classList.toggle('finale', isFinale);
+        wishPanel.classList.remove('fading');
+      }, 150);
+    }
+
+    function triggerBauble(idx, showPersonalWish = true) {
+      const item = BAUBLES_DATA[idx];
+      const btn = baubleBtns[idx];
+      if (!item || !btn) return;
+
+      litBaubles.add(idx);
+      auroraBoost = 0.85;
+
+      baubleBtns.forEach((b, i) => {
+        b.classList.toggle('lit', litBaubles.has(i));
+        b.classList.toggle('active', showPersonalWish && i === idx);
+      });
+
+      btn.classList.remove('swinging');
+      void btn.offsetWidth;
+      btn.classList.add('swinging');
+
+      const fRect = cardFrame.getBoundingClientRect();
+      const oRect = btn.querySelector('.bauble-orb').getBoundingClientRect();
+      const bx = oRect.left - fRect.left + oRect.width / 2;
+      const by = oRect.top - fRect.top + oRect.height / 2;
+
+      if (item.isToddler) {
+        spawnSparks(bx, by, 52, ['#fff6dc', '#f4cf7a', '#5ce6c8', '#7cd4ff', '#ff9ecd', '#ffe066']);
+        spawnMagicBubbles(bx, by + 20, 14);
+        launchShootingStar();
+        if (showPersonalWish) {
+          playMelody(MELODIES.rostik, 'glockenspiel', true);
+        }
+      } else {
+        spawnSparks(bx, by, 36);
+        if (showPersonalWish) {
+          playMelody(idx === 0 ? MELODIES.maksim : MELODIES.olia, 'celesta', true);
+        }
+      }
+
+      updatePrompt();
+
+      if (showPersonalWish) {
+        showWish(item.kicker, item.text, true, false);
+      }
+    }
+
+    function triggerCelebration() {
+      playMelody(MELODIES.finale, 'celesta', true);
+
+      [0, 1, 2].forEach((idx) => {
+        setTimeout(() => {
+          triggerBauble(idx, false);
+        }, idx * 240);
+      });
+
+      setTimeout(() => {
+        baubleBtns.forEach((b) => b.classList.remove('active'));
+        showWish(CELEBRATION_WISH.kicker, CELEBRATION_WISH.text, false, true);
+        spawnMagicBubbles(cw * 0.5, ch * 0.62, 13);
+      }, 760);
+
+      const spots = [
+        [cw * 0.24, ch * 0.24],
+        [cw * 0.5, ch * 0.2],
+        [cw * 0.76, ch * 0.25],
+        [cw * 0.5, ch * 0.34]
+      ];
+      spots.forEach(([fx, fy], idx) => {
+        setTimeout(() => {
+          auroraBoost = 1;
+          spawnSparks(fx, fy, 44);
+          if (idx % 2 === 0) launchShootingStar();
+        }, 550 + idx * 300);
+      });
+    }
+
+    /* =========================================================================
+       6. EVENT LISTENERS & INITIALIZATION
+    ========================================================================= */
+    baubleBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerBauble(Number(btn.dataset.idx), true);
+      });
+    });
+
+    celebrateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerCelebration();
+    });
+
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      soundLabel.textContent = soundOn ? 'ВКЛ' : 'ВЫКЛ';
+      if (!soundOn) {
+        clearMelodyTimers();
+      } else {
+        playBell(659.25, 0.06, 1.1, 'celesta');
+      }
+    });
+
+    resetBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      baubleBtns.forEach((b) => b.classList.remove('active'));
+      showWish(FAMILY_DEFAULT.kicker, FAMILY_DEFAULT.text, false, false);
+    });
+
+    // Click anywhere on the winter sky to pop Rostik's magic bubbles or spawn sparkles
+    cardFrame.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      const rect = cardFrame.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      for (let i = magicBubbles.length - 1; i >= 0; i--) {
+        const b = magicBubbles[i];
+        const dist = Math.hypot(px - b.x, py - b.y);
+        if (dist <= b.r + 14) {
+          magicBubbles.splice(i, 1);
+          spawnSparks(b.x, b.y, 32, ['#fff6dc', '#ff9ecd', '#5ce6c8', '#ffe066', '#7cd4ff', '#ffffff']);
+          const popNotes = [659.25, 783.99, 880.0, 1046.5, 1174.66];
+          playBell(popNotes[Math.floor(Math.random() * popNotes.length)], 0.09, 0.35, 'pop');
+          return;
+        }
+      }
+
+      spawnSparks(px, py, 26);
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      playBell(notes[Math.floor(Math.random() * notes.length)], 0.055, 1.3, 'celesta');
+    });
+
+    // Gentle glowing stardust trail behind cursor / touch
+    let lastTrailTime = 0;
+    cardFrame.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastTrailTime < 30) return;
+      lastTrailTime = now;
+      const rect = cardFrame.getBoundingClientRect();
+      spawnTrailDust(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    window.onload = function () {
+      resizeCanvas();
+      animate();
+      setTimeout(launchShootingStar, 900);
+      scheduleShootingStars();
+    };
+  </script>
+</body>
+</html>
